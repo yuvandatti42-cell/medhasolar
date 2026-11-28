@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120" fill="none">
+  <!-- Brand Emblem Graphic -->
+  <g transform="translate(10, 10)">
+    <!-- Sun Ray Glow & Sunburst (Orange #F47721) -->
+    <circle cx="50" cy="50" r="44" fill="#F47721" fill-opacity="0.12"/>
+    <circle cx="50" cy="46" r="28" fill="url(#sunGradient)"/>
+    
+    <!-- Sun Rays radiating upwards -->
+    <path d="M50 8 L50 2 M22 18 L17 14 M78 18 L83 14 M6 46 L0 46 M94 46 L100 46 M20 74 L15 78 M80 74 L85 78" 
+          stroke="#F47721" stroke-width="3.5" stroke-linecap="round"/>
+          
+    <!-- Rooftop Peak / Energy Canopy -->
+    <path d="M12 58 L50 32 L88 58" stroke="#174B91" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Solar Panel Array (Blue #087FAF & Dark Blue #174B91) -->
+    <polygon points="20,62 80,62 74,90 26,90" fill="url(#panelGradient)" stroke="#0B1D35" stroke-width="2"/>
+    
+    <!-- Solar Cell Grid Lines -->
+    <line x1="50" y1="62" x2="50" y2="90" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.8"/>
+    <line x1="35" y1="62" x2="38" y2="90" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.6"/>
+    <line x1="65" y1="62" x2="62" y2="90" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.6"/>
+    <line x1="23" y1="76" x2="77" y2="76" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8"/>
+
+    <!-- Green Leaf Accent (Clean Energy Growth) -->
+    <path d="M50 34 C58 24, 72 26, 70 38 C68 46, 56 46, 50 34 Z" fill="#10B981" opacity="0.95"/>
+  </g>
+
+  <!-- Typography: Company Name & Tagline -->
+  <g transform="translate(130, 22)">
+    <!-- Primary Brand Wordmark -->
+    <text x="0" y="42" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.5" fill="#0B1D35">
+      MEDHA
+      <tspan fill="#F47721" font-weight="800"> ENTERPRISES</tspan>
+    </text>
+
+    <!-- Tagline (Sunny Roofs, Happy Proofs) -->
+    <text x="2" y="68" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" letter-spacing="2.2" fill="#087FAF">
+      SUNNY ROOFS, HAPPY PROOFS
+    </text>
+
+    <!-- Subtle Accent Line -->
+    <rect x="2" y="78" width="80" height="3" rx="1.5" fill="#F47721"/>
+  </g>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="sunGradient" x1="50" y1="18" x2="50" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDBA74"/>
+      <stop offset="0.5" stop-color="#F47721"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="panelGradient" x1="20" y1="62" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087FAF"/>
+      <stop offset="1" stop-color="#174B91"/>
+    </linearGradient>
+  </defs>
+</svg>

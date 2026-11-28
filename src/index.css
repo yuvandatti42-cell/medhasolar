@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F8FA;
+    color: #17243A;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Accessibility: Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Reusable button styles adhering to Medha brand tokens */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-medha-orange hover:bg-medha-orange-hover rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-medha-navy bg-white hover:bg-medha-light border border-medha-border hover:border-medha-navy/20 rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-95;
+  }
+
+  .btn-blue {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-medha-blue hover:bg-medha-blue-hover rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95;
+  }
+
+  /* Section layout wrapper */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
