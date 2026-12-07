@@ -436,35 +436,35 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
 
       {/* SECTION 14: Multi-Column Footer + Sleek Dark Template Bottom Bar */}
       <footer className="bg-medha-ink text-slate-300">
-        <div className="section-container max-w-6xl py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="section-container max-w-6xl py-7 md:py-14">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-10 items-start">
             {/* Column 1: Logo & Tagline */}
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-3 bg-white rounded-xl px-3 py-2">
+            <div className="space-y-2.5 md:space-y-4">
+              <div className="inline-flex items-center gap-2 bg-white rounded-lg md:rounded-xl px-2.5 py-1.5 md:px-3 md:py-2">
                 <img
                   src="/images/branding/logo.jpeg"
                   alt="Medha Enterprises Logo"
-                  className="h-9 w-auto object-contain"
+                  className="h-7 md:h-9 w-auto object-contain"
                   onError={(e) => {
                     e.currentTarget.src = '/images/branding/medha-logo.svg';
                   }}
                 />
               </div>
               <div>
-                <h4 className="text-sm font-extrabold text-white tracking-wide uppercase">
+                <h4 className="text-xs md:text-sm font-extrabold text-white tracking-wide uppercase">
                   {COMPANY_INFO.legalName}
                 </h4>
-                <p className="text-xs font-semibold text-medha-amber mt-0.5">
+                <p className="text-[11px] md:text-xs font-semibold text-medha-amber mt-0.5">
                   {COMPANY_INFO.tagline}
                 </p>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="hidden md:block text-xs text-slate-400 leading-relaxed">
                 Providing residential, commercial, and outdoor solar energy solutions across Tirupati, Andhra Pradesh.
               </p>
             </div>
 
-            {/* Column 2: Quick Links */}
-            <div>
+            {/* Column 2: Quick Links (Desktop / Tablet) */}
+            <div className="hidden md:block">
               <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
                 Quick Links
               </h4>
@@ -483,8 +483,8 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
               </ul>
             </div>
 
-            {/* Column 3: Our Services */}
-            <div>
+            {/* Column 3: Our Services (Desktop / Tablet) */}
+            <div className="hidden md:block">
               <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
                 Our Services
               </h4>
@@ -505,10 +505,10 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
 
             {/* Column 4: Contact Info */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              <h4 className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-white mb-2.5 md:mb-4">
                 Tirupati Office
               </h4>
-              <ul className="space-y-3 text-xs text-slate-400">
+              <ul className="space-y-2 md:space-y-3 text-[11px] md:text-xs text-slate-400">
                 <li>
                   <a href={COMPANY_INFO.contact.phoneTel} className="hover:text-white transition-colors font-semibold text-slate-200">
                     {COMPANY_INFO.contact.phoneDisplay}
@@ -519,8 +519,13 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                     {COMPANY_INFO.contact.emailDisplay}
                   </a>
                 </li>
-                <li className="leading-relaxed">
-                  {COMPANY_INFO.location.fullAddress}
+                <li className="leading-snug md:leading-relaxed">
+                  <span className="md:hidden">
+                    Postal Colony, {COMPANY_INFO.location.city} - {COMPANY_INFO.location.pincode}
+                  </span>
+                  <span className="hidden md:inline">
+                    {COMPANY_INFO.location.fullAddress}
+                  </span>
                 </li>
               </ul>
             </div>
@@ -529,8 +534,8 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
 
         {/* Sleek Dark Template Bottom Bar */}
         <div className="border-t border-white/10 bg-[#0D1015]">
-          <div className="section-container max-w-6xl py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-xs text-slate-400">
+          <div className="section-container max-w-6xl py-3 md:py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 md:gap-4">
+            <div className="flex items-center gap-2 md:gap-3 text-[11px] md:text-xs text-slate-400">
               <span className="font-bold text-white uppercase tracking-wider">
                 {COMPANY_INFO.name}
               </span>
@@ -538,12 +543,12 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
               <span>© {new Date().getFullYear()} All rights reserved.</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
               <a href="#services" onClick={(e) => scrollToSection(e, 'services')} className="hover:text-white transition-colors">
                 Services
               </a>
               <a href="#scheme" onClick={(e) => scrollToSection(e, 'scheme')} className="hover:text-white transition-colors">
-                PM Surya Ghar
+                Scheme
               </a>
               <a href="#calculator" onClick={(e) => scrollToSection(e, 'calculator')} className="hover:text-white transition-colors">
                 Calculator
@@ -554,7 +559,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, 'contact')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-medha-amber hover:bg-medha-orange text-medha-ink hover:text-white text-[11px] font-bold tracking-normal normal-case transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 md:px-3.5 md:py-1.5 rounded-full bg-medha-amber hover:bg-medha-orange text-medha-ink hover:text-white text-[10px] md:text-[11px] font-bold tracking-normal normal-case transition-colors"
               >
                 <span>Contact us</span>
                 <ArrowRight className="w-3 h-3" />

@@ -6,6 +6,7 @@ import AmbitionsAndBenefits from './components/AmbitionsAndBenefits';
 import ServicesShowcase from './components/ServicesShowcase';
 import PotentialCalculatorSection from './components/PotentialCalculatorSection';
 import SplitActionAndWhyUs from './components/SplitActionAndWhyUs';
+import TeamSection from './components/TeamSection';
 import KnowledgeAndFAQ from './components/KnowledgeAndFAQ';
 import ContactAndFooter from './components/ContactAndFooter';
 
@@ -60,7 +61,10 @@ export default function App() {
         {/* 6. Split Action Grid + Editorial Quote + Why Choose Medha Enterprises */}
         <SplitActionAndWhyUs onSelectService={setSelectedService} />
 
-        {/* 7. "Learn more? We got you covered" Guide Cards + 6-Question FAQ Accordion */}
+        {/* 7. Meet the Team (Two-tier circular layout before Learn more) */}
+        <TeamSection />
+
+        {/* 8. "Learn more? We got you covered" Guide Cards + 6-Question FAQ Accordion */}
         <KnowledgeAndFAQ />
 
         {/* 8. Final CTA + Validated Enquiry Form + Tirupati Contact/Map + Dark Footer */}

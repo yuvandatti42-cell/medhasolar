@@ -16,19 +16,16 @@ export default function KnowledgeAndFAQ() {
   const guides = [
     {
       title: 'How Rooftop Solar Works for Homes',
-      desc: 'Understand how PV modules capture Tirupati sunlight and convert DC power into usable AC electricity for your appliances.',
       image: '/images/hero/solar-rooftop-hero.jpg',
       faqIndex: 1,
     },
     {
       title: 'Understanding PM Surya Ghar Eligibility',
-      desc: 'Learn how residential consumers can apply on the official portal and review subsidy guidelines before installation.',
       image: '/images/services/solar-applications.jpg',
       faqIndex: 2,
     },
     {
       title: 'Commercial & Outdoor Solar Solutions',
-      desc: 'Explore how businesses, layouts, and farms utilize commercial rooftops, street lighting, solar fencing, and water systems.',
       image: '/images/hero/solar-commercial-rooftop.jpg',
       faqIndex: 4,
     },
@@ -78,12 +75,9 @@ export default function KnowledgeAndFAQ() {
                     loading="lazy"
                   />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-medha-ink leading-snug mb-1.5">
+                <h3 className="text-sm sm:text-base font-bold text-medha-ink leading-snug">
                   {guide.title}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {guide.desc}
-                </p>
               </div>
               <div className="mt-3">
                 <button
