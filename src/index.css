@@ -68,4 +68,11 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Pause marquee only on real mouse hover devices so mobile taps never stick */
+  @media (hover: hover) and (pointer: fine) {
+    .marquee-hover-pause:hover {
+      animation-play-state: paused;
+    }
+  }
 }

@@ -50,8 +50,8 @@ export default function KnowledgeAndFAQ() {
 
       <div className="section-container max-w-5xl">
         {/* Header matching "Learn more? We got you [covered]" */}
-        <div className="mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold text-medha-ink tracking-[-0.03em]">
+        <div className="mb-7 sm:mb-10">
+          <h2 className="text-2xl sm:text-4xl font-bold text-medha-ink tracking-[-0.03em]">
             Learn more?
           </h2>
           <p className="text-sm sm:text-base font-medium text-slate-500 mt-1">
@@ -62,12 +62,21 @@ export default function KnowledgeAndFAQ() {
           </p>
         </div>
 
-        {/* 3 Visual Knowledge Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-          {guides.map((guide) => (
-            <article key={guide.title} className="group flex flex-col justify-between">
+        {/* 3 Visual Knowledge Cards — Mobile: 2 rows (2 cards + 1 wide card), Desktop: 3 columns */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5 md:gap-6 mb-10 sm:mb-14">
+          {guides.map((guide, idx) => (
+            <article
+              key={guide.title}
+              className={`group flex flex-col justify-between ${
+                idx === 2 ? 'col-span-2 md:col-span-1' : ''
+              }`}
+            >
               <div>
-                <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 aspect-[16/10] mb-4">
+                <div
+                  className={`rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-2.5 sm:mb-4 ${
+                    idx === 2 ? 'aspect-[16/8] md:aspect-[16/10]' : 'aspect-[16/10]'
+                  }`}
+                >
                   <img
                     src={guide.image}
                     alt={guide.title}
@@ -75,18 +84,18 @@ export default function KnowledgeAndFAQ() {
                     loading="lazy"
                   />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-medha-ink leading-snug">
+                <h3 className="text-xs sm:text-sm md:text-base font-bold text-medha-ink leading-snug">
                   {guide.title}
                 </h3>
               </div>
-              <div className="mt-3">
+              <div className="mt-2 sm:mt-3">
                 <button
                   type="button"
                   onClick={() => openGuideFaq(guide.faqIndex)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-medha-ink hover:text-medha-orange transition-colors"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-medha-ink hover:text-medha-orange transition-colors"
                 >
                   <span>Read answer below</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
             </article>

@@ -72,7 +72,7 @@ function AvatarCircle({ src, alt, sizeClass, imgClassName = 'object-cover object
  */
 export default function TeamSection() {
   return (
-    <section id="team" className="py-14 sm:py-20 bg-white border-b border-slate-100 relative overflow-hidden">
+    <section id="team" className="py-10 sm:py-20 bg-white border-b border-slate-100 relative overflow-hidden">
       {/* Bright Sky & Clouds Background matching LoadingScreen */}
       <img
         src="/images/hero/hero-bright-clouds.jpg"
@@ -101,11 +101,11 @@ export default function TeamSection() {
 
       <div className="section-container max-w-5xl relative z-10">
         {/* Centered Header */}
-        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 border border-medha-orange/25 text-[10px] font-bold uppercase tracking-[0.18em] text-medha-orange mb-3 shadow-xs">
+        <div className="text-center max-w-xl mx-auto mb-7 sm:mb-12">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 border border-medha-orange/25 text-[10px] font-bold uppercase tracking-[0.18em] text-medha-orange mb-2.5 sm:mb-3 shadow-xs">
             Our Team
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-medha-navy tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-medha-navy tracking-tight">
             Meet the <span className="italic text-medha-orange">Team</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
@@ -113,44 +113,50 @@ export default function TeamSection() {
           </p>
         </div>
 
-        {/* Tier 1: 3 Centered Leadership Circles */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8 max-w-3xl mx-auto mb-10 sm:mb-12">
+        {/* Tier 1: Leadership Circles — Mobile: 2 (Proprietor + MD) on Row 1, Manager centered on Row 2; Desktop: 3-column Row */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-6 sm:gap-8 max-w-3xl mx-auto mb-7 sm:mb-12">
           {LEADERSHIP_ROLES.map((leader) => (
-            <div key={leader.id} className="flex flex-col items-center text-center">
+            <div
+              key={leader.id}
+              className={`flex flex-col items-center text-center ${
+                leader.id === 'manager' ? 'col-span-2 sm:col-span-1 max-w-[180px] sm:max-w-none mx-auto w-full' : ''
+              }`}
+            >
               <AvatarCircle
                 src={leader.image}
                 alt={leader.name}
-                sizeClass="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-4"
+                sizeClass="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-2.5 sm:mb-4"
                 imgClassName={leader.imgClassName}
               />
-              <h3 className="text-sm sm:text-base font-bold text-medha-navy leading-snug">
+              <h3 className="text-xs sm:text-base font-bold text-medha-navy leading-snug">
                 {leader.name}
               </h3>
-              <span className="inline-block mt-2.5 px-3.5 py-1 rounded-full bg-medha-orange text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
+              <span className="inline-block mt-1.5 sm:mt-2.5 px-3 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-medha-orange text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow-xs">
                 {leader.badge}
               </span>
             </div>
           ))}
         </div>
+
         {/* Tier 2: Small Technical Team Heading + Technician & Driver */}
-        <div className="pt-8 border-t border-slate-200/70 max-w-2xl mx-auto text-center">
-          <h3 className="text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-medha-navy mb-6">
+        <div className="pt-6 sm:pt-8 border-t border-slate-200/70 max-w-2xl mx-auto text-center">
+          <h3 className="text-xs sm:text-base font-bold uppercase tracking-[0.16em] text-medha-navy mb-4 sm:mb-6">
             Technical Team
           </h3>
 
-          <div className="grid grid-cols-2 gap-6 sm:gap-10 max-w-lg mx-auto">
+          <div className="grid grid-cols-2 gap-4 sm:gap-10 max-w-lg mx-auto">
             {TECHNICAL_TEAM.map((member) => (
               <div key={member.id} className="flex flex-col items-center text-center">
                 <AvatarCircle
                   src={member.image}
                   alt={member.role}
-                  sizeClass="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 mb-3"
+                  sizeClass="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 mb-2.5 sm:mb-3"
                   imgClassName={member.imgClassName}
                 />
                 <h4 className="text-xs sm:text-sm font-bold text-medha-navy leading-snug">
                   {member.name}
                 </h4>
-                <span className="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-white/90 border border-medha-orange/25 text-[10px] font-bold uppercase tracking-wider text-medha-orange shadow-xs">
+                <span className="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-white/90 border border-medha-orange/25 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-medha-orange shadow-xs">
                   {member.role}
                 </span>
               </div>

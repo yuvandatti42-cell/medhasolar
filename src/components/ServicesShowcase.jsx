@@ -108,28 +108,21 @@ export default function ServicesShowcase({ onSelectService }) {
     }
   };
 
-  // Top 3 Scenic Frosted-Glass Pillars (Template Image 1 Banner)
+  // Top 2 Scenic Frosted-Glass Pillars (Template Image 1 Banner)
   const scenicPillars = [
     {
       tag: 'SOLAR • 01',
       title: 'RESIDENTIAL',
       subtitle: 'ROOFTOP SYSTEMS',
-      desc: 'Clean rooftop solar power designed for independent houses and apartments to cut recurring grid electricity bills.',
+      desc: 'Backed by 100+ house installations — clean rooftop solar systems for independent houses and apartments to cut monthly grid electricity bills.',
       serviceTarget: 'Residential Solar Systems',
     },
     {
       tag: 'SOLAR • 02',
       title: 'COMMERCIAL',
       subtitle: 'BUSINESS POWER',
-      desc: 'Scalable commercial rooftop installations for offices, shops, clinics, and institutions across Tirupati.',
+      desc: 'Proven across 10+ commercial installations — scalable solar solutions for banks, educational institutions, offices, and MW-scale plants.',
       serviceTarget: 'Commercial Solar Systems',
-    },
-    {
-      tag: 'SOLAR • 03',
-      title: 'OUTDOOR',
-      subtitle: 'LIGHTS, FENCE & WATER',
-      desc: 'Automated solar street lighting, agricultural & plot solar fencing, and solar water heating & pumping solutions.',
-      serviceTarget: 'Solar Street Lighting System',
     },
   ];
 
@@ -150,8 +143,8 @@ export default function ServicesShowcase({ onSelectService }) {
           <div className="absolute inset-0 bg-slate-900/35" />
         </div>
 
-        <div className="section-container max-w-5xl relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5">
+        <div className="section-container max-w-4xl relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
             {scenicPillars.map((pillar) => (
               <div
                 key={pillar.title}
@@ -189,9 +182,9 @@ export default function ServicesShowcase({ onSelectService }) {
       </div>
 
       {/* PART B: Continuous Horizontal Scroll Services Strip */}
-      <div className="py-16 sm:py-20 bg-medha-light/60 border-b border-slate-200/70 overflow-hidden">
+      <div className="py-10 sm:py-14 md:py-20 bg-medha-light/60 border-b border-slate-200/70 overflow-hidden">
         <div className="section-container max-w-6xl">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4 md:mb-6">
             <div>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-medha-orange/10 border border-medha-orange/20 text-[11px] font-bold uppercase tracking-wider text-medha-orange mb-3">
                 Our 5 Core Solar Services
@@ -199,13 +192,13 @@ export default function ServicesShowcase({ onSelectService }) {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-medha-ink tracking-[-0.03em]">
                 Solar Solutions for Every Need
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 max-w-xl mt-2">
+              <p className="hidden md:block text-xs sm:text-sm text-slate-500 max-w-xl mt-2">
                 Scroll freely or hover to pause — click any solution below to jump straight to an enquiry.
               </p>
             </div>
 
-            {/* Carousel Controls */}
-            <div className="flex items-center gap-2 self-start lg:self-end">
+            {/* Carousel Controls (Desktop / Tablet only) */}
+            <div className="hidden md:flex items-center gap-2 self-start lg:self-end">
               <button
                 type="button"
                 onClick={() => setUserPaused((prev) => !prev)}
@@ -235,8 +228,8 @@ export default function ServicesShowcase({ onSelectService }) {
             </div>
           </div>
 
-          {/* Quick-Select Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 mb-8">
+          {/* Quick-Select Filter Pills (Desktop / Tablet only) */}
+          <div className="hidden md:flex flex-wrap items-center gap-2 mb-8">
             {COMPANY_INFO.services.map((service, idx) => {
               const isSelected = activeServiceId === service.id;
               return (
@@ -260,10 +253,11 @@ export default function ServicesShowcase({ onSelectService }) {
         {/* Full-Width Continuous Horizontal Scroll Track */}
         <div
           className="relative"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') setIsPaused(true); }}
+          onPointerLeave={(e) => { if (e.pointerType === 'mouse') setIsPaused(false); }}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
+          onTouchCancel={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
         >
@@ -366,7 +360,7 @@ export default function ServicesShowcase({ onSelectService }) {
           <div className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
           <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
-          <div className="flex w-max items-center animate-marquee hover:[animation-play-state:paused]">
+          <div className="flex w-max items-center animate-marquee marquee-hover-pause">
             {[0, 1].map((dupIndex) => (
               <div
                 key={dupIndex}
@@ -377,7 +371,7 @@ export default function ServicesShowcase({ onSelectService }) {
                   <div
                     key={`${dupIndex}-${brand.name}`}
                     title={brand.name}
-                    className="group relative isolate shrink-0 w-[160px] sm:w-[190px] h-16 sm:h-20 bg-white flex items-center justify-center transition-transform duration-300 hover:scale-105"
+                    className="group relative isolate shrink-0 w-[160px] sm:w-[190px] h-16 sm:h-20 bg-white flex items-center justify-center transition-transform duration-300 lg:hover:scale-105"
                   >
                     {brand.logo ? (
                       <>

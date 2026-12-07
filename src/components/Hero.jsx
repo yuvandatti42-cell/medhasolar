@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Zap,
   Award,
-  Leaf,
   Sun,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyInfo';
@@ -23,7 +22,6 @@ const MODI_IMAGE_CANDIDATES = [
 const HERO_SLIDES = [
   {
     id: 'rooftop',
-    badge: `${COMPANY_INFO.location.city}, AP • ${COMPANY_INFO.tagline}`,
     titleStart: 'Reliable Rooftop ',
     titleHighlight: 'Solar',
     titleEnd: ' Energy Solutions.',
@@ -40,7 +38,6 @@ const HERO_SLIDES = [
   },
   {
     id: 'pm-surya-ghar',
-    badge: 'GOVERNMENT SUBSIDY ASSISTANCE',
     titleStart: 'Empower Your Home with PM Surya ',
     titleHighlight: 'Ghar',
     titleEnd: ' Yojana.',
@@ -57,7 +54,6 @@ const HERO_SLIDES = [
   },
   {
     id: 'commercial',
-    badge: 'COMMERCIAL & INSTITUTIONAL SOLAR',
     titleStart: 'Scalable Business ',
     titleHighlight: 'Solar',
     titleEnd: ' Power Systems.',
@@ -74,7 +70,6 @@ const HERO_SLIDES = [
   },
   {
     id: 'outdoor',
-    badge: 'OUTDOOR & UTILITY SOLAR',
     titleStart: 'Smart Solar Lighting, ',
     titleHighlight: 'Fencing',
     titleEnd: ' & Water Systems.',
@@ -168,12 +163,6 @@ export default function Hero() {
             {/* LEFT COLUMN: Synced Context (Pill Badge, Headline, Description, 2 CTAs & 3-Item Capability Bar) */}
             <div className="lg:col-span-6 space-y-6">
               <div key={current.id} className="space-y-6 animate-fadeInUp">
-                {/* Top Pill Badge */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-emerald-200/90 text-medha-navy text-[11px] font-bold uppercase tracking-wider shadow-xs">
-                  <Leaf className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{current.badge}</span>
-                </div>
-
                 {/* Bold Tight-Tracked Headline with Orange Highlight */}
                 <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-medha-navy tracking-[-0.03em] leading-[1.08]">
                   {current.titleStart}

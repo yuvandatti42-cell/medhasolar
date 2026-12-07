@@ -52,7 +52,7 @@ export const COMPANY_INFO = {
       title: 'Residential Solar Systems',
       shortTitle: 'RESIDENTIAL',
       subtitle: 'ROOFTOP SOLAR',
-      description: 'Reliable rooftop solar solutions tailored for individual houses and residential communities to reduce monthly electricity bills.',
+      description: 'Backed by 100+ house installations — reliable rooftop solar solutions tailored for individual houses and residential communities to reduce monthly electricity bills.',
       highlights: ['On-grid & hybrid options', 'AP DISCOM net-metering guidance', 'PM Surya Ghar scheme assistance'],
       image: '/images/hero/solar-rooftop-hero.jpg',
       iconName: 'Home'
@@ -62,7 +62,7 @@ export const COMPANY_INFO = {
       title: 'Commercial Solar Systems',
       shortTitle: 'COMMERCIAL',
       subtitle: 'BUSINESS POWER',
-      description: 'High-performance commercial solar setups designed for business establishments, offices, institutions, and commercial rooftops.',
+      description: 'Proven across 10+ commercial installations — high-performance solar setups for banks, educational institutions, business establishments, and MW-scale plants.',
       highlights: ['Scalable daytime load offset', 'Site feasibility assessment', 'Clean energy for workplaces'],
       image: '/images/hero/solar-commercial-rooftop.jpg',
       iconName: 'Building2'

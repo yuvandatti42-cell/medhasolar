@@ -1,42 +1,44 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Layers, Award, IndianRupee } from 'lucide-react';
+import { Calendar, Home, Building2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyInfo';
 
 const STATS = [
   {
-    icon: Layers,
-    target: COMPANY_INFO.services.length,
+    icon: Calendar,
+    target: 10,
     unit: '',
     suffix: '+',
-    title: 'Solar Solutions',
-    desc: 'Residential rooftop, commercial systems, street lighting, solar fencing, and solar water systems.',
+    title: 'Years of Experience',
+    desc: 'Over 10 years of trusted solar engineering, consultation, and execution.',
     iconBg: 'bg-medha-orange/10 border-medha-orange/20 text-medha-orange',
     accentText: 'text-medha-orange',
     dashBg: 'bg-medha-orange',
   },
   {
-    icon: Award,
-    target: COMPANY_INFO.brands.length,
+    icon: Home,
+    target: 100,
     unit: '',
     suffix: '+',
-    title: 'Recognized Solar Brands',
-    desc: 'Equipment options from WAAREE, Tata Power Solar, Adani Solar, RenewSys, PIXON, and Reliance.',
+    title: 'House Installations',
+    desc: 'Over 100 residential rooftop solar installations powering independent houses.',
     iconBg: 'bg-medha-blue/10 border-medha-blue/20 text-medha-blue',
     accentText: 'text-medha-blue',
     dashBg: 'bg-medha-blue',
   },
   {
-    icon: IndianRupee,
-    target: 78,
-    unit: 'K',
-    suffix: '*',
-    title: 'PM Surya Ghar Support',
-    desc: 'Guidance for up to ₹78,000* residential central subsidy, subject to official government rules.',
+    icon: Building2,
+    target: 10,
+    unit: '',
+    suffix: '+',
+    title: 'Commercial Installations',
+    desc: 'Commercial installations including banks, educational institutions, and MW plants.',
     iconBg: 'bg-medha-orange/10 border-medha-orange/20 text-medha-orange',
     accentText: 'text-medha-orange',
     dashBg: 'bg-medha-orange',
   },
 ];
+
+const TARGETS_KEY = STATS.map((s) => s.target).join(',');
 
 /**
  * About / Capabilities in Numbers Section
@@ -44,24 +46,32 @@ const STATS = [
  */
 export default function AmbitionsAndBenefits() {
   const sectionRef = useRef(null);
-  const hasStartedRef = useRef(false);
+  const completedTargetsRef = useRef('');
   const [counts, setCounts] = useState(() => STATS.map(() => 0));
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || hasStartedRef.current) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      hasStartedRef.current = true;
-      setCounts(STATS.map((s) => s.target));
+    const targets = STATS.map((s) => s.target);
+    if (!el) return;
+    if (completedTargetsRef.current === TARGETS_KEY) {
+      setCounts(targets);
       return;
     }
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      completedTargetsRef.current = TARGETS_KEY;
+      setCounts(targets);
+      return;
+    }
+
+    setCounts(STATS.map(() => 0));
+
     let rafId;
+    let isAnimating = false;
     const startAnimation = () => {
-      if (hasStartedRef.current) return;
-      hasStartedRef.current = true;
+      if (isAnimating) return;
+      isAnimating = true;
       const startTime = performance.now();
       const duration = 1150;
 
@@ -70,12 +80,13 @@ export default function AmbitionsAndBenefits() {
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
 
-        setCounts(STATS.map((s) => Math.round(s.target * eased)));
+        setCounts(targets.map((target) => Math.round(target * eased)));
 
         if (progress < 1) {
           rafId = requestAnimationFrame(tick);
         } else {
-          setCounts(STATS.map((s) => s.target));
+          completedTargetsRef.current = TARGETS_KEY;
+          setCounts(targets);
         }
       };
 
@@ -98,7 +109,7 @@ export default function AmbitionsAndBenefits() {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [TARGETS_KEY]);
 
   return (
     <section
