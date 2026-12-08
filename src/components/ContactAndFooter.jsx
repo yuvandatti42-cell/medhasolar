@@ -399,7 +399,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                   </div>
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-                      Office Address
+                      {COMPANY_INFO.location.officeTitle}
                     </span>
                     <address className="not-italic text-xs sm:text-sm text-medha-ink font-medium leading-relaxed mt-0.5">
                       {COMPANY_INFO.location.addressLines.map((line) => (
@@ -407,7 +407,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                       ))}
                     </address>
                     <a
-                      href={COMPANY_INFO.location.mapDirectionsUrl}
+                      href={COMPANY_INFO.location.mapPlaceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-medha-blue hover:text-medha-orange mt-2"
@@ -420,14 +420,29 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
               </div>
 
               {/* Embedded Map Card */}
-              <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-subtle h-56">
-                <iframe
-                  title="Medha Enterprises Office Location — Postal Colony, Tirupati"
-                  src={COMPANY_INFO.location.mapEmbedUrl}
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+              <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-subtle">
+                <div className="h-64 sm:h-72">
+                  <iframe
+                    title="Medha Enterprises — Tirupati District Head Office (Korramenugunta, Tirupati)"
+                    src={COMPANY_INFO.location.mapEmbedUrl}
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className="px-4 py-2.5 bg-medha-light/80 border-t border-slate-200/80 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span className="truncate font-medium">
+                    DOOR NO-19-3-1/B2/A6, 6th Cross, Postal Colony, Korramenugunta, Tirupati-517501
+                  </span>
+                  <a
+                    href={COMPANY_INFO.location.mapDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-medha-blue hover:text-medha-orange shrink-0"
+                  >
+                    Directions
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -506,7 +521,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
             {/* Column 4: Contact Info */}
             <div>
               <h4 className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-white mb-2.5 md:mb-4">
-                Tirupati Office
+                {COMPANY_INFO.location.officeTitle}
               </h4>
               <ul className="space-y-2 md:space-y-3 text-[11px] md:text-xs text-slate-400">
                 <li>
@@ -521,7 +536,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                 </li>
                 <li className="leading-snug md:leading-relaxed">
                   <span className="md:hidden">
-                    Postal Colony, {COMPANY_INFO.location.city} - {COMPANY_INFO.location.pincode}
+                    DOOR NO-19-3-1/B2/A6, 6th Cross, Postal Colony, Korramenugunta, {COMPANY_INFO.location.city}-{COMPANY_INFO.location.pincode}
                   </span>
                   <span className="hidden md:inline">
                     {COMPANY_INFO.location.fullAddress}

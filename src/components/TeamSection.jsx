@@ -35,9 +35,9 @@ const TECHNICAL_TEAM = [
     imgClassName: 'object-cover object-[50%_18%]',
   },
   {
-    id: 'driver',
+    id: 'technical-assistant',
     name: 'DHARMAVARAM GANESH',
-    role: 'DRIVER',
+    role: 'TECHNICAL ASSISTANT',
     image: '/images/team/drive.png',
     imgClassName: 'object-cover object-[50%_15%] scale-[1.08]',
   },

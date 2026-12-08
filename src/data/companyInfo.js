@@ -7,19 +7,21 @@ export const COMPANY_INFO = {
   legalName: 'MEDHA ENTERPRISES',
   tagline: 'Sunny Roofs, Happy Proofs',
   location: {
+    officeTitle: 'Tirupati District Head Office',
     city: 'Tirupati',
     state: 'Andhra Pradesh',
     country: 'India',
     pincode: '517501',
     addressLines: [
-      'Door No. 19-3-1/B2/A6',
-      '6th Cross, Postal Colony',
-      'Tirupati - 517501',
-      'Andhra Pradesh, India'
+      'DOOR NO-19-3-1/B2/A6, 6th Cross,',
+      'Medha Enterprises, Postal Colony,',
+      'Korramenugunta, Tirupati-517501,',
+      'Andhra Pradesh'
     ],
-    fullAddress: 'Door No. 19-3-1/B2/A6, 6th Cross, Postal Colony, Tirupati - 517501, Andhra Pradesh, India',
-    mapEmbedUrl: 'https://maps.google.com/maps?q=Postal+Colony+Tirupati+517501&t=&z=14&ie=UTF8&iwloc=&output=embed',
-    mapDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Postal+Colony+Tirupati+517501+Andhra+Pradesh'
+    fullAddress: 'Tirupati District Head Office: DOOR NO-19-3-1/B2/A6, 6th Cross, Medha Enterprises, Postal Colony, Korramenugunta, Tirupati-517501, Andhra Pradesh.',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.6!2d79.439043!3d13.6262511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d4b0002862287%3A0x83fab27f40763ea4!2sMedha%20Enterprises!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
+    mapPlaceUrl: 'https://www.google.com/maps/search/?api=1&query=Medha+Enterprises%2C+19%2F3%2F1%2FB2%2FA6%2C+Korramenugunta%2C+Akkarampalle%2C+Tirupati%2C+Andhra+Pradesh+517501',
+    mapDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=13.6262511,79.439043'
   },
   contact: {
     phoneDisplay: '86887 04236',
