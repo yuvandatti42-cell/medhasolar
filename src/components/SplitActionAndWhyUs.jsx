@@ -1,57 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Images, Maximize2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyInfo';
-
-const SOLAR_SHOWCASE_IMAGES = [
-  {
-    src: '/images/showcase/im1.png',
-    alt: 'Elevated residential GI rooftop solar mounting structure in Tirupati',
-    tag: 'Elevated Rooftop Structure',
-    frameClass: 'w-[240px] sm:w-[275px] lg:w-[300px]',
-    imgClass: 'object-cover object-[50%_26%]',
-  },
-  {
-    src: '/images/showcase/im2.png',
-    alt: 'Deye solar inverter with AC and DC distribution boxes and neat conduit wiring',
-    tag: 'Inverter & Protection Setup',
-    frameClass: 'w-[235px] sm:w-[270px] lg:w-[295px]',
-    imgClass: 'object-cover object-[50%_38%]',
-  },
-  {
-    src: '/images/showcase/im3.png',
-    alt: 'Rooftop PV solar panel array installation on sheet roof in Tirupati',
-    tag: 'Sheet-Roof PV Array',
-    frameClass: 'w-[320px] sm:w-[410px] lg:w-[460px]',
-    imgClass: 'object-cover object-[58%_40%]',
-  },
-  {
-    src: '/images/showcase/im4.png',
-    alt: 'Board-mounted Deye solar inverter with ACDB, DCDB, and conduit trunking',
-    tag: 'Board-Mounted ACDB & DCDB',
-    frameClass: 'w-[320px] sm:w-[410px] lg:w-[460px]',
-    imgClass: 'object-cover object-[49%_42%]',
-  },
-  {
-    src: '/images/showcase/im5.png',
-    alt: 'High-rise rooftop solar structure installed above overhead water tanks',
-    tag: 'High-Rise Terrace Solar',
-    frameClass: 'w-[235px] sm:w-[270px] lg:w-[295px]',
-    imgClass: 'object-cover object-[50%_36%]',
-  },
-];
+import { SHOWCASE_GALLERY_ITEMS } from '../data/showcaseGallery';
+import ImageLightbox from './common/ImageLightbox';
 
 /**
  * Split Action Cards + Editorial Quote + Why Choose Us Section
  * Includes a horizontal sliding solar photo showcase in the Why Choose Medha section.
  */
-export default function SplitActionAndWhyUs({ onSelectService }) {
+export default function SplitActionAndWhyUs({ onOpenGallery }) {
   const galleryRef = useRef(null);
   const pauseTimerRef = useRef(null);
   const wrapTimerRef = useRef(null);
   const expectedScrollLeftRef = useRef(null);
   const hasCenteredStartRef = useRef(false);
   const dragStateRef = useRef({ isDown: false, startX: 0, startScrollLeft: 0, didDrag: false });
-  const lightboxTouchXRef = useRef(null);
 
   const [isGalleryPaused, setIsGalleryPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -155,29 +118,6 @@ export default function SplitActionAndWhyUs({ onSelectService }) {
     };
   }, []);
 
-  // Keyboard navigation + body scroll lock for Full View Lightbox
-  useEffect(() => {
-    if (activePhotoIndex === null) return undefined;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setActivePhotoIndex(null);
-      } else if (e.key === 'ArrowLeft') {
-        setActivePhotoIndex((prev) => (prev - 1 + SOLAR_SHOWCASE_IMAGES.length) % SOLAR_SHOWCASE_IMAGES.length);
-      } else if (e.key === 'ArrowRight') {
-        setActivePhotoIndex((prev) => (prev + 1) % SOLAR_SHOWCASE_IMAGES.length);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activePhotoIndex]);
-
   const handleGalleryMouseDown = (e) => {
     if (e.button !== 0) return;
     const container = galleryRef.current;
@@ -247,19 +187,8 @@ export default function SplitActionAndWhyUs({ onSelectService }) {
     });
   };
 
-  const scrollToContact = (serviceName) => {
-    if (serviceName && onSelectService) {
-      onSelectService(serviceName);
-    }
-    const el = document.getElementById('contact');
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 84;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
-  const loopedShowcase = [...SOLAR_SHOWCASE_IMAGES, ...SOLAR_SHOWCASE_IMAGES, ...SOLAR_SHOWCASE_IMAGES];
-  const activePhoto = activePhotoIndex !== null ? SOLAR_SHOWCASE_IMAGES[activePhotoIndex] : null;
+  const featuredShowcase = SHOWCASE_GALLERY_ITEMS.filter((item) => item.featured);
+  const loopedShowcase = [...featuredShowcase, ...featuredShowcase, ...featuredShowcase];
 
   return (
     <section id="why-us" className="py-10 sm:py-16 md:py-24 bg-white border-b border-slate-100 relative overflow-hidden">
@@ -269,60 +198,7 @@ export default function SplitActionAndWhyUs({ onSelectService }) {
         </span>
       </div>
 
-      <div className="section-container max-w-5xl space-y-12 md:space-y-20">
-        {/* PART A: 2-Card Split Action Grid (Compact side-by-side on mobile, unchanged on desktop) */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-6">
-          {/* Left Card: Atmospheric Photo Card */}
-          <div className="relative rounded-xl md:rounded-2xl overflow-hidden min-h-[190px] sm:min-h-[240px] md:min-h-[320px] p-3.5 sm:p-5 md:p-8 flex flex-col justify-between text-white shadow-premium group">
-            <img
-              src="/images/hero/solar-rooftop-hero.jpg"
-              alt="Residential rooftop solar installation"
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-medha-ink/80 via-medha-ink/55 to-medha-ink/90" />
-
-            <h3 className="relative z-10 text-xs sm:text-base md:text-2xl font-bold tracking-tight leading-snug max-w-xs">
-              Deploy rooftop solar with Medha Enterprises
-            </h3>
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-2.5 md:gap-4 pt-3 md:pt-8">
-              <p className="text-[10px] sm:text-xs text-slate-200 md:max-w-[230px] leading-snug md:leading-relaxed">
-                We help you choose the right residential solar setup and navigate net-metering &amp; scheme rules.
-              </p>
-              <button
-                type="button"
-                onClick={() => scrollToContact('Residential Solar Systems')}
-                className="self-start md:self-auto shrink-0 inline-flex items-center gap-1 md:gap-1.5 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-medha-amber hover:bg-medha-orange text-medha-ink hover:text-white text-[10px] sm:text-xs font-bold transition-colors"
-              >
-                <span>Get started</span>
-                <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right Card: Minimal Light Card with Diagonal Gradient Bars */}
-          <div className="relative rounded-xl md:rounded-2xl overflow-hidden min-h-[190px] sm:min-h-[240px] md:min-h-[320px] p-3.5 sm:p-5 md:p-8 flex flex-col justify-between bg-[#EEF0F3] border border-slate-200/80 diagonal-bars-bg">
-            <h3 className="relative z-10 text-xs sm:text-lg md:text-3xl font-bold text-medha-ink tracking-tight leading-snug max-w-xs">
-              Looking for commercial or outdoor solar?
-            </h3>
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-2.5 md:gap-4 pt-3 md:pt-8">
-              <p className="text-[10px] sm:text-xs text-slate-600 md:max-w-[230px] leading-snug md:leading-relaxed">
-                We also deliver commercial rooftop power, solar street lighting, solar fencing, and solar water systems.
-              </p>
-              <button
-                type="button"
-                onClick={() => scrollToContact('Commercial Solar Systems')}
-                className="self-start md:self-auto shrink-0 inline-flex items-center gap-1 md:gap-1.5 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-white hover:bg-medha-ink text-medha-ink hover:text-white border border-slate-200 text-[10px] sm:text-xs font-bold shadow-sm transition-colors"
-              >
-                <span>Contact us</span>
-                <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-
+      <div className="section-container max-w-5xl space-y-10 md:space-y-14">
         {/* PART B: Editorial 2-Column Quote Band */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start py-4 border-y border-slate-100">
           <div className="md:col-span-4">
@@ -418,10 +294,10 @@ export default function SplitActionAndWhyUs({ onSelectService }) {
           }`}
         >
           {loopedShowcase.map((item, idx) => {
-            const baseIndex = idx % SOLAR_SHOWCASE_IMAGES.length;
+            const baseIndex = idx % featuredShowcase.length;
             return (
               <button
-                key={`${item.tag}-${idx}`}
+                key={`${item.id || item.tag}-${idx}`}
                 type="button"
                 title={`${item.tag} — Click for full view`}
                 aria-label={`Open full view of ${item.tag}`}
@@ -446,137 +322,31 @@ export default function SplitActionAndWhyUs({ onSelectService }) {
           })}
         </div>
 
-        <p className="text-center text-[11px] sm:text-xs text-slate-400 mt-3 px-4">
-          Swipe or drag to scroll freely • Tap any photo for full view
-        </p>
+        <div className="mt-4 px-4 flex flex-col items-center gap-2.5">
+          <p className="text-center text-[11px] sm:text-xs text-slate-400">
+            Swipe or drag to scroll freely • Tap any photo for full view
+          </p>
+
+          {onOpenGallery && (
+            <button
+              type="button"
+              onClick={onOpenGallery}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-medha-navy hover:bg-medha-orange text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
+            >
+              <Images className="w-4 h-4 text-medha-amber" />
+              <span>Tap for More Photos &amp; Videos ({SHOWCASE_GALLERY_ITEMS.length})</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Full-View Uncropped Image Lightbox Modal */}
-      {activePhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Full view: ${activePhoto.tag}`}
-          className="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6"
-          onClick={() => setActivePhotoIndex(null)}
-        >
-          {/* Top Bar */}
-          <div
-            className="w-full max-w-5xl flex items-center justify-between gap-3 text-white pt-1"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-bold tracking-tight truncate">{activePhoto.tag}</p>
-              <p className="text-[11px] text-slate-400">
-                {activePhotoIndex + 1} / {SOLAR_SHOWCASE_IMAGES.length}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActivePhotoIndex(null)}
-              aria-label="Close full view"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-medha-orange border border-white/20 text-white flex items-center justify-center transition-colors shrink-0"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Center Image + Prev/Next Controls */}
-          <div
-            className="relative w-full max-w-5xl flex-1 flex items-center justify-center my-3 min-h-0"
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={(e) => {
-              lightboxTouchXRef.current = e.touches[0]?.clientX ?? null;
-            }}
-            onTouchEnd={(e) => {
-              if (lightboxTouchXRef.current === null) return;
-              const endX = e.changedTouches[0]?.clientX ?? lightboxTouchXRef.current;
-              const diff = endX - lightboxTouchXRef.current;
-              lightboxTouchXRef.current = null;
-              if (Math.abs(diff) > 45) {
-                setActivePhotoIndex((prev) =>
-                  diff > 0
-                    ? (prev - 1 + SOLAR_SHOWCASE_IMAGES.length) % SOLAR_SHOWCASE_IMAGES.length
-                    : (prev + 1) % SOLAR_SHOWCASE_IMAGES.length
-                );
-              }
-            }}
-          >
-            <button
-              type="button"
-              onClick={() =>
-                setActivePhotoIndex((prev) => (prev - 1 + SOLAR_SHOWCASE_IMAGES.length) % SOLAR_SHOWCASE_IMAGES.length)
-              }
-              aria-label="Previous photo"
-              className="hidden sm:flex w-11 h-11 rounded-full bg-white/10 hover:bg-medha-orange border border-white/20 text-white items-center justify-center transition-colors mr-3 shrink-0"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <img
-              src={activePhoto.src}
-              alt={activePhoto.alt}
-              className="max-w-full max-h-[72vh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none"
-            />
-
-            <button
-              type="button"
-              onClick={() => setActivePhotoIndex((prev) => (prev + 1) % SOLAR_SHOWCASE_IMAGES.length)}
-              aria-label="Next photo"
-              className="hidden sm:flex w-11 h-11 rounded-full bg-white/10 hover:bg-medha-orange border border-white/20 text-white items-center justify-center transition-colors ml-3 shrink-0"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Bottom Mobile Prev/Next + Thumbnail Strip */}
-          <div
-            className="w-full max-w-3xl flex flex-col items-center gap-3 pb-1"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex sm:hidden items-center gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  setActivePhotoIndex((prev) => (prev - 1 + SOLAR_SHOWCASE_IMAGES.length) % SOLAR_SHOWCASE_IMAGES.length)
-                }
-                aria-label="Previous photo"
-                className="px-4 py-1.5 rounded-full bg-white/10 hover:bg-medha-orange border border-white/20 text-white text-xs font-semibold flex items-center gap-1"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Prev</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActivePhotoIndex((prev) => (prev + 1) % SOLAR_SHOWCASE_IMAGES.length)}
-                aria-label="Next photo"
-                className="px-4 py-1.5 rounded-full bg-white/10 hover:bg-medha-orange border border-white/20 text-white text-xs font-semibold flex items-center gap-1"
-              >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2 overflow-x-auto max-w-full px-1 py-1">
-              {SOLAR_SHOWCASE_IMAGES.map((thumb, idx) => (
-                <button
-                  key={thumb.src}
-                  type="button"
-                  onClick={() => setActivePhotoIndex(idx)}
-                  aria-label={`View ${thumb.tag}`}
-                  className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                    idx === activePhotoIndex
-                      ? 'border-medha-orange scale-105 opacity-100'
-                      : 'border-white/25 opacity-60 hover:opacity-100'
-                  }`}
-                >
-                  <img src={thumb.src} alt={thumb.tag} className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      <ImageLightbox
+        items={featuredShowcase}
+        activeIndex={activePhotoIndex}
+        onChangeIndex={setActivePhotoIndex}
+        onClose={() => setActivePhotoIndex(null)}
+      />
     </section>
   );
 }

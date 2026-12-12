@@ -35,6 +35,13 @@ const TECHNICAL_TEAM = [
     imgClassName: 'object-cover object-[50%_18%]',
   },
   {
+    id: 'technical-head',
+    name: '',
+    role: 'TECHNICAL HEAD',
+    image: '/images/team/th.png',
+    imgClassName: 'object-cover object-[50%_18%]',
+  },
+  {
     id: 'technical-assistant',
     name: 'DHARMAVARAM GANESH',
     role: 'TECHNICAL ASSISTANT',
@@ -138,25 +145,27 @@ export default function TeamSection() {
           ))}
         </div>
 
-        {/* Tier 2: Small Technical Team Heading + Technician & Driver */}
+        {/* Tier 2: Small Technical Team Heading + Technician, Technical Head (center), Technical Assistant */}
         <div className="pt-6 sm:pt-8 border-t border-slate-200/70 max-w-2xl mx-auto text-center">
           <h3 className="text-xs sm:text-base font-bold uppercase tracking-[0.16em] text-medha-navy mb-4 sm:mb-6">
             Technical Team
           </h3>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-10 max-w-lg mx-auto">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-8 max-w-2xl mx-auto items-start">
             {TECHNICAL_TEAM.map((member) => (
               <div key={member.id} className="flex flex-col items-center text-center">
                 <AvatarCircle
                   src={member.image}
-                  alt={member.role}
+                  alt={member.name || member.role}
                   sizeClass="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 mb-2.5 sm:mb-3"
                   imgClassName={member.imgClassName}
                 />
-                <h4 className="text-xs sm:text-sm font-bold text-medha-navy leading-snug">
-                  {member.name}
-                </h4>
-                <span className="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-white/90 border border-medha-orange/25 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-medha-orange shadow-xs">
+                {member.name && (
+                  <h4 className="text-[11px] sm:text-sm font-bold text-medha-navy leading-snug">
+                    {member.name}
+                  </h4>
+                )}
+                <span className="inline-block mt-1.5 px-2 sm:px-3 py-0.5 rounded-full bg-white/90 border border-medha-orange/25 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-medha-orange shadow-xs leading-tight">
                   {member.role}
                 </span>
               </div>

@@ -432,7 +432,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                 </div>
                 <div className="px-4 py-2.5 bg-medha-light/80 border-t border-slate-200/80 flex items-center justify-between gap-2 text-[11px] text-slate-600">
                   <span className="truncate font-medium">
-                    DOOR NO-19-3-1/B2/A6, 6th Cross, Postal Colony, Korramenugunta, Tirupati-517501
+                    DOOR NO-19-3-1/B2/A6, 7th Cross, Postal Colony, Korramenugunta, Tirupati-517501
                   </span>
                   <a
                     href={COMPANY_INFO.location.mapDirectionsUrl}
@@ -536,7 +536,7 @@ export default function ContactAndFooter({ prefillService, prefillLocation, pref
                 </li>
                 <li className="leading-snug md:leading-relaxed">
                   <span className="md:hidden">
-                    DOOR NO-19-3-1/B2/A6, 6th Cross, Postal Colony, Korramenugunta, {COMPANY_INFO.location.city}-{COMPANY_INFO.location.pincode}
+                    DOOR NO-19-3-1/B2/A6, 7th Cross, Postal Colony, Korramenugunta, {COMPANY_INFO.location.city}-{COMPANY_INFO.location.pincode}
                   </span>
                   <span className="hidden md:inline">
                     {COMPANY_INFO.location.fullAddress}

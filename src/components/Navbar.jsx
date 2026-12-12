@@ -3,7 +3,7 @@ import { Menu, X, Phone, ArrowRight } from 'lucide-react';
 import BrandLogo from './common/BrandLogo';
 import { COMPANY_INFO } from '../data/companyInfo';
 
-export default function Navbar() {
+export default function Navbar({ activePage = 'home', onOpenGallery, onNavigateHomeSection }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -11,8 +11,11 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
+      if (activePage !== 'home') return;
 
-      const sections = COMPANY_INFO.navLinks.map((link) => link.href.substring(1));
+      const sections = COMPANY_INFO.navLinks
+        .filter((link) => !link.isPage)
+        .map((link) => link.href.substring(1));
       const scrollPosition = window.scrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -30,7 +33,7 @@ export default function Navbar() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [activePage]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : 'unset';
@@ -39,9 +42,18 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, href, isPage = false) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    if (isPage) {
+      if (onOpenGallery) onOpenGallery();
+      return;
+    }
+    if (activePage !== 'home' && onNavigateHomeSection) {
+      onNavigateHomeSection(href);
+      setActiveSection(href.substring(1));
+      return;
+    }
     const targetId = href.substring(1);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
@@ -61,31 +73,36 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       {/* Floating Glassmorphic Pill Navbar */}
       <div
-        className={`pointer-events-auto max-w-6xl mx-auto rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-3 transition-all duration-300 ${
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-full px-3.5 sm:px-5 py-1 flex items-center justify-between gap-3 transition-all duration-300 ${
           isScrolled
             ? 'bg-white/80 backdrop-blur-xl border border-slate-200/80 shadow-floating'
             : 'bg-white/45 backdrop-blur-xl border border-white/75 shadow-[0_8px_32px_rgba(11,29,53,0.10)]'
         }`}
       >
         {/* Left: Medha Enterprises Logo inside subtle rounded backing */}
-        <div className="flex-shrink-0 rounded-full bg-white/85 px-2 py-0.5 shadow-xs border border-white/70">
-          <BrandLogo className="h-8 sm:h-9" />
+        <div className="flex-shrink-0 rounded-full bg-white/90 px-3 sm:px-3.5 py-0.5 shadow-xs border border-white/80">
+          <BrandLogo
+            className="h-14 sm:h-16 lg:h-[68px]"
+            onClick={(e) => handleNavClick(e, '#home')}
+          />
         </div>
 
         {/* Center: Clean Glass Navigation Links */}
         <nav
-          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+          className="hidden lg:flex items-center gap-0.5"
           aria-label="Main Navigation"
         >
           {COMPANY_INFO.navLinks.map((link) => {
             const sectionId = link.href.substring(1);
-            const isActive = activeSection === sectionId;
+            const isActive = link.isPage
+              ? activePage === 'gallery'
+              : activePage === 'home' && activeSection === sectionId;
             return (
               <a
                 key={link.label}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ${
+                onClick={(e) => handleNavClick(e, link.href, link.isPage)}
+                className={`whitespace-nowrap px-2 xl:px-2.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ${
                   isActive
                     ? 'text-medha-navy bg-white/90 shadow-xs'
                     : 'text-medha-navy/85 hover:text-medha-navy hover:bg-white/60'
@@ -142,17 +159,19 @@ export default function Navbar() {
 
       {/* Mobile Glass Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="pointer-events-auto fixed inset-0 top-[74px] bg-medha-ink/35 backdrop-blur-sm z-40 lg:hidden px-3">
-          <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-3xl px-5 py-5 shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto">
+        <div className="pointer-events-auto fixed inset-0 top-[84px] sm:top-[96px] bg-medha-ink/35 backdrop-blur-sm z-40 lg:hidden px-3">
+          <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-3xl px-5 py-5 shadow-2xl max-h-[calc(100vh-104px)] overflow-y-auto">
             <div className="flex flex-col gap-1 pb-4 border-b border-slate-200/70">
               {COMPANY_INFO.navLinks.map((link) => {
                 const sectionId = link.href.substring(1);
-                const isActive = activeSection === sectionId;
+                const isActive = link.isPage
+                  ? activePage === 'gallery'
+                  : activePage === 'home' && activeSection === sectionId;
                 return (
                   <a
                     key={link.label}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
+                    onClick={(e) => handleNavClick(e, link.href, link.isPage)}
                     className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                       isActive
                         ? 'bg-medha-orange/15 text-medha-orange'

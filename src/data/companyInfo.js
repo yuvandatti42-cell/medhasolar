@@ -13,14 +13,14 @@ export const COMPANY_INFO = {
     country: 'India',
     pincode: '517501',
     addressLines: [
-      'DOOR NO-19-3-1/B2/A6, 6th Cross,',
+      'DOOR NO-19-3-1/B2/A6, 7th Cross,',
       'Medha Enterprises, Postal Colony,',
       'Korramenugunta, Tirupati-517501,',
       'Andhra Pradesh'
     ],
-    fullAddress: 'Tirupati District Head Office: DOOR NO-19-3-1/B2/A6, 6th Cross, Medha Enterprises, Postal Colony, Korramenugunta, Tirupati-517501, Andhra Pradesh.',
+    fullAddress: 'Tirupati District Head Office: DOOR NO-19-3-1/B2/A6, 7th Cross, Medha Enterprises, Postal Colony, Korramenugunta, Tirupati-517501, Andhra Pradesh.',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.6!2d79.439043!3d13.6262511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d4b0002862287%3A0x83fab27f40763ea4!2sMedha%20Enterprises!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
-    mapPlaceUrl: 'https://www.google.com/maps/search/?api=1&query=Medha+Enterprises%2C+19%2F3%2F1%2FB2%2FA6%2C+Korramenugunta%2C+Akkarampalle%2C+Tirupati%2C+Andhra+Pradesh+517501',
+    mapPlaceUrl: 'https://www.google.com/maps/search/?api=1&query=Medha+Enterprises%2C+7th+Cross%2C+Postal+Colony%2C+Korramenugunta%2C+Tirupati+517501%2C+Andhra+Pradesh',
     mapDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=13.6262511,79.439043'
   },
   contact: {
@@ -37,6 +37,7 @@ export const COMPANY_INFO = {
     { label: 'Services', href: '#services' },
     { label: 'Solar Scheme', href: '#scheme' },
     { label: 'Why Choose Us', href: '#why-us' },
+    { label: 'Gallery', href: '#/gallery', isPage: true },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#contact' },
   ],

@@ -6,7 +6,7 @@ import React, { useState } from 'react';
  * 2. Falls back to vector /images/branding/medha-logo.svg
  * 3. Gracefully defaults to an inline responsive SVG mark
  */
-export default function BrandLogo({ className = 'h-11', textClassName = '' }) {
+export default function BrandLogo({ className = 'h-11', textClassName = '', onClick }) {
   const [logoSrc, setLogoSrc] = useState('/images/branding/logo.jpeg');
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -21,8 +21,9 @@ export default function BrandLogo({ className = 'h-11', textClassName = '' }) {
   return (
     <a
       href="#home"
+      onClick={onClick}
       aria-label="Medha Enterprises Home"
-      className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-medha-orange rounded-lg p-1 transition-transform duration-200 active:scale-95"
+      className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-medha-orange rounded-lg p-0.5 transition-transform duration-200 active:scale-95"
     >
       {!imgFailed ? (
         <img
